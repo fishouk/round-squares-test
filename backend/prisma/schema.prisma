@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  SURVIVOR
+  NIKITA
+  ADMIN
+}
+
+enum RoundStatus {
+  COOLDOWN
+  ACTIVE
+  FINISHED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  role      UserRole @default(SURVIVOR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  taps Tap[]
+
+  @@map("users")
+}
+
+model Round {
+  id             String      @id @default(uuid())
+  startDate      DateTime
+  endDate        DateTime
+  cooldownStart  DateTime
+  totalScore     Int         @default(0)
+  status         RoundStatus
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  taps Tap[]
+
+  @@map("rounds")
+}
+
+model Tap {
+  id        String   @id @default(uuid())
+  userId    String
+  roundId   String
+  tapCount  Int      @default(0)
+  score     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  round Round @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roundId])
+  @@map("taps")
+}
+
