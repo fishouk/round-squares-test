@@ -22,3 +22,4 @@ export function getRemainingSeconds(targetDate: string): number {
   return diff;
 }
 
+

@@ -63,3 +63,4 @@ model Tap {
   @@map("taps")
 }
 
+

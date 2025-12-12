@@ -13,3 +13,4 @@ npx prisma migrate deploy
 echo "Starting application..."
 exec "$@"
 
+
